@@ -25,7 +25,7 @@ class HomePage extends StatelessWidget {
                             const SizedBox(height: 24),
                             const Icon(Icons.park, size:96, color: Color(0xFF6B8E23)),
                             const SizedBox(height: 16),
-                            const Text("Cerrado, cerrado"),
+                            const Text("Bem Vindo ao Cerrado Vivo", textAlign: TextAlign.center, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
                             const Spacer(),
                             FilledButton.icon(
                                 onPressed: () => _abrir(context, const EspeciesPage()),

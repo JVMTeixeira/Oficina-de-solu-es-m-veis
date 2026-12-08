@@ -19,17 +19,14 @@ class Especie {
 
   bool get ameacada => const ['CR', 'EN', 'VU'].contains(status);
 
-  String get statusDescricao {
-    switch (status) {
-      case 'EW' => 'Extinta na Natureza',
-      case 'EX' => 'Extinta',
-      case 'CR' => 'Criticamente em Perigo',
-      case 'EN' => 'Em Perigo',
-      case 'VU' => 'Vulnerável',
-      case 'NT' => 'Quase Ameaçada',
-      case 'LC' => 'Pouco Preocupante',
-      default => 'Não Avaliada',
-    }
-  }
-
+  String get statusDescricao => switch (status) {
+      'EW' => 'Extinta na Natureza',
+      'EX' => 'Extinta',
+      'CR' => 'Criticamente em Perigo',
+      'EN' => 'Em Perigo',
+      'VU' => 'Vulnerável',
+      'NT' => 'Quase Ameaçada',
+      'LC' => 'Pouco Preocupante',
+      _ => 'Não Avaliada',
+  };
 }
