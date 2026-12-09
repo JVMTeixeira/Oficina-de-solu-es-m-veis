@@ -1,6 +1,7 @@
 import 'package:cerradovivo/pages/especies_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:cerradovivo/pages/especies_page.dart';
+import 'package:cerradovivo/pages/meus_avistamentos_page.dart';
+import 'package:cerradovivo/pages/novo_avistamento_page.dart';
 
 class HomePage extends StatelessWidget {
 
@@ -31,6 +32,18 @@ class HomePage extends StatelessWidget {
                                 onPressed: () => _abrir(context, const EspeciesPage()),
                                 icon: const Icon(Icons.search),
                                 label: const Text("Explorar espécies"),
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.icon(
+                                onPressed: () => _abrir(context, const NovoAvistamentoPage()),
+                                icon: const Icon(Icons.add_location_alt),
+                                label: const Text("Registrar avistamento"),
+                            ),
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                                onPressed: () => _abrir(context, const MeusAvistamentosPage()),
+                                icon: const Icon(Icons.list),
+                                label: const Text("Meus avistamentos"),
                             ),
                         ],
                     ),
