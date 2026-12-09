@@ -24,4 +24,11 @@ final List<Especie> especiesCerrado = [
     status: 'EN',
     descricao: 'Orquídea é uma família de plantas que se destaca por sua beleza e diversidade.',
   ),
+    Especie(
+    nome: 'Jeremias',
+    nomeCientifico: 'Genius malignus',
+    tipo: TipoEspecie.fauna,
+    status: 'VU',
+    descricao: 'especie mais perigosa do cerrado, cuidado',
+  ),
 ];
