@@ -18,11 +18,33 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
     final _localController = TextEditingController();
     Especie? _especie;
     int _quantidade = 1;
+    DateTime? _date = DateTime.now();
+    TimeOfDay? _horario = TimeOfDay.now();
 
     @override
     void dispose() {
       _localController.dispose();
       super.dispose();
+    }
+
+    void _selectDate() async {
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1945),
+      lastDate: DateTime.now(),
+    );
+    if (pickedDate == null || !mounted) return;
+      setState(() => _date = pickedDate);
+    }
+
+    void _escolherHorario() async {
+    final TimeOfDay? horario = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+    if (horario == null || !mounted) return;
+      setState(() => _horario = horario);
     }
 
     void salvar () {
@@ -33,7 +55,14 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
                 local: _localController.text,
                 especie: _especie!,
                 quantidade: _quantidade,
-                data: DateTime.now(),
+                data: DateTime(
+                  _date!.year,
+                  _date!.month,
+                  _date!.day,
+                  _horario!.hour,
+                  _horario!.minute,
+                
+                ),
             ),
         );
 
@@ -77,6 +106,30 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
                                 validator: (value) => value == null || value.trim().length < 3 ? 'Informe o local (mínimo 3 caracteres)' : null
                             ),
                             const SizedBox(height: 16),
+                            Row(
+                              children: [
+                                Text('Selecione a data: '),
+                                ElevatedButton.icon(
+                                    onPressed: _selectDate,
+                                    icon: const Icon(Icons.date_range_outlined),
+                                    label: Text('${_date!.day}/${_date!.month}/${_date!.year}'),
+                                    iconAlignment: IconAlignment.end,
+                                  )
+                              ]
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Text('Selecione o horario: '),
+                                ElevatedButton.icon(
+                                    onPressed: _escolherHorario,
+                                    icon: const Icon(Icons.access_time),
+                                    label: Text('${_horario!.hour}:${_horario!.minute}'),
+                                    iconAlignment: IconAlignment.end,
+                                  )
+                              ]
+                            ),
+                            const SizedBox(height: 8),
                             Row(
                                 children: [
                                     const Text('Quantidade'),
