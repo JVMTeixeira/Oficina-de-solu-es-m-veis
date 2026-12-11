@@ -12,15 +12,23 @@ class ClimaPage extends StatefulWidget {
 class _ClimaPageState extends State<ClimaPage> {
   final _service = ClimaService();
   late Future<Clima> _future;
+  final Map<String,(double,double)> _localizacoes = {
+    "Brasília-DF" : (-15.78,-47.93),
+    "Goiânia-GO" : (-16.6864,-49.2643),
+    "Cuiabá-MT" : (-15.6010,-56.0974),
+    "Palmas-TO" : (-10.2400,-48.3558),
+    "Campo Grande-MS" : (-20.4486,-54.6295),
+  };
+  String _local = "Brasília-DF";
   
   @override
   void initState() {
     super.initState();
-    _future = _service.buscar();
+    _future = _service.buscar(latitude : _localizacoes[_local]!.$1,longitude: _localizacoes[_local]!.$2);
   }
 
   void recarregar() => setState(() {
-    _future = _service.buscar();
+    _future = _service.buscar(latitude : _localizacoes[_local]!.$1,longitude: _localizacoes[_local]!.$2);
   });
 
   //Faixasde referencia - Defesa Civil - Período Seco
@@ -37,6 +45,24 @@ class _ClimaPageState extends State<ClimaPage> {
       appBar: AppBar(
         title: const Text('Clima no Cerrado'),
         actions: [
+          DropdownButton<String>(
+            icon: const Icon(Icons.keyboard_arrow_down),
+            value: _local,
+            items: _localizacoes.keys.map((String cidade) {
+              return DropdownMenuItem<String>(
+                value: cidade,
+                child: Text(cidade),
+              );
+            }).toList(),
+            onChanged: (String? novaCidade) {
+              if (novaCidade != null && novaCidade != _local) {
+                setState(() {
+                  _local = novaCidade;
+                  recarregar();
+                });
+              }
+            },
+          ),
           IconButton(
             tooltip: 'Atualizar',
             onPressed: recarregar,
@@ -44,6 +70,7 @@ class _ClimaPageState extends State<ClimaPage> {
           ),
         ],
       ),
+
       body: FutureBuilder<Clima>(
         future: _future,
         builder: (context, snap){
@@ -89,8 +116,8 @@ class _ClimaPageState extends State<ClimaPage> {
                   backgroundColor: cor.withValues(alpha: 0.15),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'local: Brasília-DF'
+                Text(
+                  'local: $_local'
                 ),
               ],
             ),
