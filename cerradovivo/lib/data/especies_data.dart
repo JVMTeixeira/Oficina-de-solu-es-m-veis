@@ -28,7 +28,7 @@ final List<Especie> especiesCerrado = [
     nome: 'Jeremias',
     nomeCientifico: 'Genius malignus',
     tipo: TipoEspecie.fauna,
-    status: 'VU',
+    status: 'NT',
     descricao: 'especie mais perigosa do cerrado, cuidado',
   ),
 ];
